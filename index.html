@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>CivicPulse AI - Interactive Voter Assistance Portal</title>
+  <meta name="description" content="Demystifying elections and voter processes. Check eligibility, simulate polling day, track election deadlines, and chat with CivicBot - your helper for registration and rules.">
+  <meta name="keywords" content="voter registration, election timeline, voter eligibility checker, polling station simulator, voting dates, first time voters guide">
+  <meta name="author" content="CivicPulse Team">
+  
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- In-App Notification Center -->
+  <div class="notification-center" id="in-app-notification-center"></div>
+
+  <!-- Confetti Celebration Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="brand-section">
+      <svg class="brand-logo-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+        <path d="M9 11l2 2 4-4"></path>
+      </svg>
+      <div class="brand-titles">
+        <h1 id="app-title-node" data-t="appTitle">CivicPulse AI</h1>
+        <p id="app-subtitle-node" data-t="appSubtitle">Demystifying Elections & Voting</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <!-- Language Dropdown Selector -->
+      <div class="lang-select-wrapper">
+        <select class="lang-dropdown" id="lang-select-dropdown" aria-label="Language Selector">
+          <option value="en">English (EN)</option>
+          <option value="es">Español (ES)</option>
+          <option value="hi">हिन्दी (HI)</option>
+        </select>
+      </div>
+
+      <!-- Theme Switcher Button -->
+      <button class="btn-icon" id="theme-toggle-btn" aria-label="Toggle Dark/Light Mode">
+        <div class="toggle-icon">
+          <!-- SVG injected dynamically by app.js -->
+        </div>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Navigation & Application Panels -->
+  <main class="master-layout">
+    
+    <!-- Tabbed Navigation Bar -->
+    <nav class="tab-navigation" role="tablist">
+      <a href="#" class="nav-link active" data-tab="home" role="tab" data-t="navHome">Voter Hub</a>
+      <a href="#" class="nav-link" data-tab="eligibility" role="tab" data-t="navEligibility">Check Eligibility</a>
+      <a href="#" class="nav-link" data-tab="simulator" role="tab" data-t="navSimulator">Polling Simulator</a>
+      <a href="#" class="nav-link" data-tab="dates" role="tab" data-t="navTimeline">Key Dates</a>
+      <a href="#" class="nav-link" data-tab="faq" role="tab" data-t="navFAQ">Rules & FAQ</a>
+    </nav>
+
+    <!-- SECTION 1: VOTER HUB (HOME) -->
+    <section class="tab-panel active" id="panel-home" role="tabpanel">
+      <div class="grid-2">
+        
+        <!-- Welcoming Hero Card -->
+        <div class="glass-card hero-section">
+          <h2 data-t="heroHeading">Your Vote is Your Power.</h2>
+          <p data-t="heroSubtitle">Welcome to CivicPulse! Our interactive platform is designed to make voter registration, eligibility criteria, polling rules, and election day steps crystal clear and easy to navigate.</p>
+          <div class="flex-group">
+            <button class="btn btn-primary home-cta-btn" data-target="eligibility" data-t="ctaStartQuiz">Am I Eligible? Take Quiz</button>
+            <button class="btn btn-secondary home-cta-btn" data-target="simulator" data-t="ctaStartSim">Try Polling Simulator</button>
+          </div>
+        </div>
+
+        <!-- Election Countdown Clock -->
+        <div class="glass-card countdown-card">
+          <h3 data-t="countdownTitle">General Election Countdown</h3>
+          <div class="countdown-grid">
+            <div class="ticker-item">
+              <div class="ticker-num" id="ticker-days">00</div>
+              <div class="ticker-lbl" id="ticker-lbl-days">Days</div>
+            </div>
+            <div class="ticker-item">
+              <div class="ticker-num" id="ticker-hours">00</div>
+              <div class="ticker-lbl" id="ticker-lbl-hours">Hours</div>
+            </div>
+            <div class="ticker-item">
+              <div class="ticker-num" id="ticker-mins">00</div>
+              <div class="ticker-lbl" id="ticker-lbl-mins">Minutes</div>
+            </div>
+            <div class="ticker-item">
+              <div class="ticker-num" id="ticker-secs">00</div>
+              <div class="ticker-lbl" id="ticker-lbl-secs">Seconds</div>
+            </div>
+          </div>
+          <p style="margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.8;" id="countdown-date-target">
+            📅 Target Date: <strong data-t="countdownTarget">November 3, 2026</strong>
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Quick Checklist Card -->
+      <div class="glass-card checklist-card">
+        <h3 data-t="checklistTitle">Voter Readiness Checklist</h3>
+        <p data-t="checklistDesc">Follow these critical steps to ensure your voice is heard in the upcoming elections.</p>
+        
+        <div class="checklist-list">
+          
+          <div class="checklist-item">
+            <div class="chk-bullet">1</div>
+            <div class="chk-content">
+              <h4 data-t="stepCheckReg">Verify your voter registration status</h4>
+              <p data-t="stepCheckRegDesc">Check if you are active on the voter rolls in your constituency.</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="chk-bullet">2</div>
+            <div class="chk-content">
+              <h4 data-t="stepKnowID">Understand required ID rules</h4>
+              <p data-t="stepKnowIDDesc">Find out what forms of photo identification are accepted.</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="chk-bullet">3</div>
+            <div class="chk-content">
+              <h4 data-t="stepFindPoll">Locate your nearest polling station</h4>
+              <p data-t="stepFindPollDesc">Identify where your assigned booth is and its operating hours.</p>
+            </div>
+          </div>
+
+          <div class="checklist-item">
+            <div class="chk-bullet">4</div>
+            <div class="chk-content">
+              <h4 data-t="stepCastVote">Create your voting day plan</h4>
+              <p data-t="stepCastVoteDesc">Decide whether you will vote early, mail-in, or vote in person on Election Day.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ELIGIBILITY CHECKER QUIZ -->
+    <section class="tab-panel" id="panel-eligibility" role="tabpanel">
+      <div class="glass-card quiz-box-wrapper">
+        <div class="quiz-header">
+          <h2 id="quiz-title" data-t="quizTitle">Voter Eligibility Checker</h2>
+          <p id="quiz-subtitle" data-t="quizSubtitle">Answer a few simple questions to determine your eligibility to register and vote.</p>
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Quiz Container where questions or final cards load -->
+        <div id="eligibility-quiz-box">
+          <!-- Populated by eligibility.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: POLLING DAY SIMULATOR -->
+    <section class="tab-panel" id="panel-simulator" role="tabpanel">
+      <div class="glass-card sim-container-wrapper">
+        
+        <div class="text-center" style="margin-bottom: 2rem;">
+          <h2 data-t="simTitle">Polling Day Interactive Simulator</h2>
+          <p data-t="simSubtitle">Experience the step-by-step process of casting a ballot at an official polling station before Election Day.</p>
+        </div>
+
+        <!-- Visual Stepper Bar -->
+        <div class="sim-stepper">
+          <div class="stepper-node active" data-step="1">1</div>
+          <div class="stepper-node" data-step="2">2</div>
+          <div class="stepper-node" data-step="3">3</div>
+          <div class="stepper-node" data-step="4">4</div>
+          <div class="stepper-node" data-step="5">5</div>
+        </div>
+
+        <!-- Simulator Container where steps are rendered -->
+        <div id="simulator-content-box">
+          <!-- Populated by simulator.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECTION 4: KEY DATES & TIMELINE -->
+    <section class="tab-panel" id="panel-dates" role="tabpanel">
+      <div class="glass-card">
+        <div class="text-center" style="margin-bottom: 2.5rem;">
+          <h2 data-t="datesTitle">Election Dates & Reminders</h2>
+          <p data-t="datesSubtitle">Never miss a deadline. Track core milestones and toggle reminders directly into your notification feed.</p>
+        </div>
+
+        <!-- Vertical Timeline Card List -->
+        <div class="timeline-container" id="timeline-vertical">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RULES & FAQ ACCORDION -->
+    <section class="tab-panel" id="panel-faq" role="tabpanel">
+      <div class="glass-card">
+        <div class="text-center" style="margin-bottom: 2rem;">
+          <h2 data-t="faqTitle">Rules & Frequently Asked Questions</h2>
+          <p data-t="faqSubtitle">Have questions? Filter topics or search below to quickly find election regulations and guidelines.</p>
+        </div>
+
+        <!-- Filter Chips Bar -->
+        <div class="faq-filter-bar">
+          <button class="faq-filter-chip active" data-cat="all" data-t="faqCategoryAll">All Topics</button>
+          <button class="faq-filter-chip" data-cat="rules" data-t="faqCategoryRules">Election Rules</button>
+          <button class="faq-filter-chip" data-cat="voter_id" data-t="faqCategoryVoterID">Voter ID Laws</button>
+          <button class="faq-filter-chip" data-cat="procedures" data-t="faqCategoryProcedures">Procedures</button>
+        </div>
+
+        <!-- FAQ Instant Search Box -->
+        <div class="faq-search-wrapper">
+          <input type="text" class="faq-search-input-field" id="faq-search-input" placeholder="Search FAQs (e.g. Voter ID, Mail-in, Registration)..." data-t-placeholder="faqSearchPlaceholder" aria-label="Search FAQs">
+        </div>
+
+        <!-- FAQ Collapsible Accordions Wrapper -->
+        <div class="faq-accordion-container" id="faq-accordion-box">
+          <!-- Populated by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING CHATBOT BUTTON (FAB) -->
+  <button class="chat-toggle-fab" id="chatbot-toggle-fab" aria-label="Open CivicBot Helper">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <!-- FLOATING CHATBOT DRAWER PANEL -->
+  <div class="chatbot-drawer" id="chatbot-drawer">
+    
+    <!-- Chatbot Header -->
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <span></span>
+        <h4>CivicBot</h4>
+      </div>
+      <button class="chat-close-btn" id="chatbot-close-btn" aria-label="Close Chat Drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Conversations Message Stream -->
+    <div class="chat-messages" id="chat-messages">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Horizontal scrollable quick chips -->
+    <div class="chat-quick-chips-box" id="chat-quick-chips">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Message Entry Footer Input Box -->
+    <div class="chat-input-box">
+      <input type="text" class="chat-input-field" id="chat-input" placeholder="Type your question here..." data-t-placeholder="chatPlaceholder" aria-label="Chat Input">
+      <button class="chat-send-button" id="chat-send-btn" aria-label="Send Message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px; height:16px;">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="text-align: center; padding: 2rem 0; font-size: 0.85rem; opacity: 0.65; border-top: 1px solid var(--panel-border); margin-top: 4rem;">
+    <p>© 2026 CivicPulse AI. All Rights Reserved. Empowering citizens through accessible education.</p>
+  </footer>
+
+  <!-- Modular Scripts Loading -->
+  <script src="js/translations.js"></script>
+  <script src="js/chatbot.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/eligibility.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
